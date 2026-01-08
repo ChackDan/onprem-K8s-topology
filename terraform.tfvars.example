@@ -1,0 +1,35 @@
+cluster_name = "kdp-onprem-gke-bm"
+
+rack_count = 10
+
+frontend_nodes_total = 5
+backend_nodes_total  = 10
+
+rack_blade_capacity = {
+  frontend = 5
+  backend  = 5
+}
+
+tor_uplinks = {
+  uplink_a = "tor-uplink-a"
+  uplink_b = "tor-uplink-b"
+}
+
+# Optional: only specify what you know. Everything else remains null.
+frontend_node_overrides = {
+  "kdp-onprem-gke-bm-frontend-01" = {
+    serial_number    = "FNT-0001"
+    bmc_ip           = "10.10.1.11"
+    node_ip_uplink_a = "172.16.10.11"
+    node_ip_uplink_b = "172.16.20.11"
+  }
+}
+
+backend_node_overrides = {
+  "kdp-onprem-gke-bm-backend-01" = {
+    serial_number    = "BCK-0001"
+    bmc_ip           = "10.10.2.21"
+    node_ip_uplink_a = "172.16.10.21"
+    node_ip_uplink_b = "172.16.20.21"
+  }
+}
